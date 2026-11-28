@@ -1,0 +1,20 @@
+{
+  "systemPrompt": { "tokens": 200 },
+  "windowCapacity": 1000,
+  "reserveForOutput": 100,
+  "maxRetries": 3,
+  "strategy": {
+    "name": "truncate-oldest",
+    "protectSystem": true,
+    "protectRecent": 2,
+    "pairRepair": "drop-orphans"
+  },
+  "messages": [
+    { "id": "m0", "role": "user", "tokens": 120, "content": "最早的问题，包含关键事实" },
+    { "id": "m1", "role": "assistant", "tokens": 150, "toolCalls": [{ "id": "call-1", "name": "search", "arguments": "{\"q\":\"facts\"}" }] },
+    { "id": "m2", "role": "tool", "toolCallId": "call-1", "tokens": 300, "content": "搜索结果：大量事实文本" },
+    { "id": "m3", "role": "assistant", "tokens": 100, "content": "基于搜索的回答" },
+    { "id": "m4", "role": "user", "tokens": 80, "content": "追问细节" },
+    { "id": "m5", "role": "assistant", "tokens": 90, "content": "最近的回答" }
+  ]
+}
